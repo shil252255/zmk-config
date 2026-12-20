@@ -108,3 +108,7 @@
         zmk,physical-layout = &default_layout;
     };
 };
+
+&uicr {
+    nfct-pins-as-gpios;
+};
