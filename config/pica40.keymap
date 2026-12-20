@@ -6,12 +6,13 @@
 #define KEYS_L 0 1 2 3 4 10 11 12 13 14 15 22 23 24 25 26 27  // left-hand keys
 #define KEYS_R 5 6 7 8 9 16 17 18 19 20 21 28 29 30 31 32 33  // right-hand keys
 #define THUMBS 34 35 36 37 38 39
-#define QWERTY 0
-#define NAV 1
-#define NUM 2
-#define SYM 3
-#define FUNC 4
-#define SYS 5
+#define LAYER_BASE 0
+#define LAYER_SOLID 1
+#define LAYER_NUM 2
+#define LAYER_FUNCTION 3
+#define LAYER_NAV 4
+#define LAYER_SYS 5
+#define LAYER_GAME 6
 
 &lt { tapping-term-ms = <200>; };
 
@@ -72,15 +73,15 @@
         };
 
         game {
-            bindings = <&to 6>;
+            bindings = <&to LAYER_GAME>;
             key-positions = <2 1>;
         };
 
         def {
-            bindings = <&to 0>;
+            bindings = <&to LAYER_BASE>;
             key-positions = <13 14>;
             slow-release;
-            layers = <6 5 4 0 1 2 3>;
+            layers = <LAYER_GAME LAYER_SYS LAYER_NAV LAYER_BASE LAYER_SOLID LAYER_NUM LAYER_FUNCTION>;
         };
 
         cw {
@@ -89,7 +90,7 @@
         };
 
         sw {
-            bindings = <&to 1>;
+            bindings = <&to LAYER_SOLID>;
             key-positions = <13 12>;
         };
 
@@ -99,7 +100,7 @@
         };
 
         sys {
-            bindings = <&to 5>;
+            bindings = <&to LAYER_SYS>;
             key-positions = <24 23>;
         };
     };
@@ -112,7 +113,7 @@
                &kp Q               &kp W           &mt LEFT_CONTROL E  &kp R             &kp T          &kp Y      &kp U              &mt RIGHT_CONTROL I  &kp O            &kp P
 &kp ESCAPE     &mt LEFT_CONTROL A  &mt LEFT_ALT S  &mt LEFT_GUI D      &mt LEFT_SHIFT F  &kp G          &kp H      &mt RIGHT_SHIFT J  &mt RIGHT_WIN K      &mt RIGHT_ALT L  &mt RIGHT_CONTROL SEMICOLON  &kp SQT
 &kp LS(LCTRL)  &kp Z               &kp X           &kp C               &kp V             &kp B          &kp N      &kp M              &kp COMMA            &kp DOT          &kp FSLH                     &mt RCTRL LEFT_BRACKET
-                                                   &kp DEL             &lt 2 TAB         &lt 4 ENTER    &kp SPACE  &lt 2 BSPC         &kp RALT
+                                                   &kp DEL             &lt LAYER_NUM TAB         &lt LAYER_NAV ENTER    &kp SPACE  &lt LAYER_NUM BSPC         &kp RALT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -126,7 +127,7 @@
                                          &kp DEL       &kp BACKSPACE  &trans       &none          &none           &none
             >;
 
-            label = "solid";
+            display-name = "solid";
         };
 
         num_layer {
@@ -143,7 +144,7 @@
        &kp F1   &kp F2  &kp F3    &kp F4  &kp F5    &kp F6     &kp F7    &kp F8     &kp F9     &kp F10
 &none  &kp F12  &none   &none     &none   &none     &kp LEFT   &kp DOWN  &kp UP     &kp RIGHT  &kp SEMI  &kp F11
 &none  &none    &none   &none     &none   &none     &kp N      &kp M     &kp COMMA  &kp DOT    &kp FSLH  &kp ESC
-                        &kp LGUI  &mo 1   &trans    &kp ENTER  &kp BSPC  &kp RALT
+                        &kp LGUI  &mo LAYER_SOLID   &trans    &kp ENTER  &kp BSPC  &kp RALT
             >;
         };
 
@@ -155,7 +156,7 @@
                                        &kp LGUI     &trans      &trans      &kp ENTER  &kp BSPC  &kp RALT
             >;
 
-            label = "nav";
+            display-name = "nav";
         };
 
         sys_layer {
@@ -163,11 +164,11 @@
                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_CLR        &kp Y        &kp U     &kp I     &kp O      &kp P
 &bt BT_CLR_ALL  &none         &none         &none         &none         &bootloader       &bootloader  &kp DOWN  &kp UP    &kp RIGHT  &kp SEMI  &kp SQT
 &none           &none         &none         &mkp MB2      &mkp MB1      &studio_unlock    &kp N        &mkp MB1  &mkp MB3  &mkp MB2   &kp FSLH  &kp ESC
-                                            &kp LGUI      &mo 1         &trans            &kp ENTER    &kp BSPC  &kp RALT
+                                            &kp LGUI      &mo LAYER_SOLID         &trans            &kp ENTER    &kp BSPC  &kp RALT
             >;
 
             sensor-bindings = <&inc_dec_kp A B>;
-            label = "sys";
+            display-name = "sys";
         };
 
         GAME {
@@ -178,7 +179,7 @@
                                 &kp GRAVE  &kp LEFT_ALT  &kp SPACE    &none  &none  &none
             >;
 
-            label = "game";
+            display-name = "game";
         };
     };
 };
