@@ -1,22 +1,24 @@
-# Example for using the keymap-drawer ZMK user config workflow
 name: Draw ZMK keymaps
 on:
-  workflow_dispatch: # can be triggered manually
-  push: # automatically run on changes to following paths
+  workflow_dispatch:
+  push:
     paths:
-      - 'boards/shields/PICA40/*.keymap'
+      - 'config/pica40.keymap'
       - 'keymap-drawer/config.yaml'
-      - 'keymap-drawer/pica40.json'
+      - 'keymap-drawer/info.json'
+      - '.github/workflows/draw-keymaps.yml'
 
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@467abe2a2fee3a1ec1658d8c3fe33d1cc562b53c
     permissions:
-      contents: write # allow workflow to commit to the repo
+      contents: read
     with:
-      amend_commit: true
-      keymap_patterns: 'boards/shields/PICA40/*.keymap' # path to the keymaps to parse
-      config_path: 'keymap-drawer/config.yaml' # config file, ignored if not exists
-      output_folder: 'keymap-drawer' # path to save produced SVG and keymap YAML files
-      parse_args: '' # map of extra args to pass to `keymap parse`, e.g. "corne:'-l Def Lwr Rse' cradio:''"
-      draw_args: "pika40:'-j keymap-drawer/pica40.json'" # map of extra args to pass to `keymap draw`, e.g. "corne:'-k corne_rotated' cradio:'-k paroxysm'"
+      keymap_patterns: 'config/pica40.keymap'
+      config_path: 'keymap-drawer/config.yaml'
+      output_folder: 'keymap-drawer'
+      draw_args: "pica40:'-j keymap-drawer/info.json'"
+      install_version: '0.23.0'
+      amend_commit: false
+      destination: artifact
+      fail_on_error: true
